@@ -5,9 +5,10 @@ import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
 import ProjectSection from "./components/ProjectSection/ProjectSection";
 import Simulator from "./components/Simulator/Simulator";
+import Skills from "./components/Skills/Skills";
+import Contact from "./components/Contact/Contact";
 import { projects } from "./data/projects";
 import { simulatorSteps } from "./data/simulatorSteps";
-import Skills from "./components/Skills/Skills";
 
 function App() {
   const [simulatorProjectId, setSimulatorProjectId] = useState<string | null>(null);
@@ -31,9 +32,7 @@ function App() {
         ))}
       </div>
       <Skills />
-      <div id="contact" style={{ height: "100vh", display: "grid", placeItems: "center" }}>
-        Contact placeholder
-      </div>
+      <Contact />
 
       <AnimatePresence>
         {activeProject && activeSteps && (
