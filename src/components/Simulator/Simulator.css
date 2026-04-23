@@ -1,0 +1,121 @@
+.simulator {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  flex-direction: column;
+}
+
+.simulator__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.simulator__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.simulator__close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s;
+}
+
+.simulator__close:hover {
+  color: #fff;
+}
+
+.simulator__viewport {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.simulator__image-container {
+  position: relative;
+  width: min(90%, 1000px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.simulator__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.simulator__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.simulator__spotlight {
+  position: absolute;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(100, 150, 255, 0.6);
+  border-radius: 8px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.simulator__tooltip {
+  position: absolute;
+  z-index: 2;
+  background: #fff;
+  color: #111;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 350px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.simulator__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+.simulator__nav-btn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.simulator__nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.simulator__nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.simulator__step-counter {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
