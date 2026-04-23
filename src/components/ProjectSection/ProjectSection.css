@@ -101,3 +101,31 @@
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.5);
 }
+
+@media (max-width: 768px) {
+  .project-section__sticky {
+    padding: 5rem 1.5rem 2rem;
+    gap: 1rem;
+  }
+
+  .project-section__screenshot-wrapper {
+    width: 95%;
+  }
+
+  .project-section__badges {
+    gap: 0.35rem;
+  }
+
+  .project-section__badge {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .project-section__highlights {
+    gap: 1.5rem;
+  }
+
+  .project-section__highlight-value {
+    font-size: 1.2rem;
+  }
+}
