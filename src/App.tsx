@@ -7,6 +7,7 @@ import ProjectSection from "./components/ProjectSection/ProjectSection";
 import Simulator from "./components/Simulator/Simulator";
 import { projects } from "./data/projects";
 import { simulatorSteps } from "./data/simulatorSteps";
+import Skills from "./components/Skills/Skills";
 
 function App() {
   const [simulatorProjectId, setSimulatorProjectId] = useState<string | null>(null);
@@ -29,9 +30,7 @@ function App() {
           />
         ))}
       </div>
-      <div id="skills" style={{ height: "100vh", display: "grid", placeItems: "center" }}>
-        Skills placeholder
-      </div>
+      <Skills />
       <div id="contact" style={{ height: "100vh", display: "grid", placeItems: "center" }}>
         Contact placeholder
       </div>
