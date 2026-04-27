@@ -9,6 +9,7 @@ export interface Project {
   tagline: string;
   description: string;
   screenshot: string;
+  liveUrl: string;
   techStack: string[];
   highlights: ProjectHighlight[];
 }

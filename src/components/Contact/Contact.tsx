@@ -1,40 +1,36 @@
-import { motion } from "framer-motion";
 import "./Contact.css";
 
 export default function Contact() {
   return (
     <section className="contact" id="contact">
-      <motion.h2
-        className="contact__title"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        Get in touch
-      </motion.h2>
-      <motion.div
-        className="contact__items"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      >
-        <a className="contact__item" href="mailto:purandharptr@gmail.com">
-          purandharptr@gmail.com
+      <h2 className="contact__title">Contact</h2>
+      <p className="contact__availability">
+        Currently available for freelance full-stack and AI integration projects.
+      </p>
+      <div className="contact__links">
+        <a className="contact__link" href="mailto:purandharadigarla@gmail.com">
+          purandharadigarla@gmail.com
         </a>
-        <a className="contact__item" href="tel:+91XXXXXXXXXX">
-          +91 XXXXXXXXXX
+        <a className="contact__link" href="tel:+919515195814">
+          +91 9515195814
         </a>
         <a
-          className="contact__item"
+          className="contact__link"
           href="https://linkedin.com/in/purandhar"
           target="_blank"
           rel="noopener noreferrer"
         >
           LinkedIn
         </a>
-      </motion.div>
+        <a
+          className="contact__link"
+          href="https://github.com/purandhar"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
     </section>
   );
 }

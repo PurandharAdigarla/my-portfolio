@@ -19,20 +19,23 @@ function App() {
   const activeSteps = simulatorProjectId ? simulatorSteps[simulatorProjectId] : null;
 
   return (
-    <div className="app">
-      <Navbar />
-      <Hero />
-      <div id="projects">
-        {projects.map((project) => (
-          <ProjectSection
-            key={project.id}
-            project={project}
-            onStartSimulation={setSimulatorProjectId}
-          />
-        ))}
+    <>
+      <div className="app">
+        <Navbar />
+        <Hero />
+        <section id="projects" className="projects">
+          <h2 className="projects__title">Projects</h2>
+          {projects.map((project) => (
+            <ProjectSection
+              key={project.id}
+              project={project}
+              onStartSimulation={setSimulatorProjectId}
+            />
+          ))}
+        </section>
+        <Skills />
+        <Contact />
       </div>
-      <Skills />
-      <Contact />
 
       <AnimatePresence>
         {activeProject && activeSteps && (
@@ -43,7 +46,7 @@ function App() {
           />
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
 }
 

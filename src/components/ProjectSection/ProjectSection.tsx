@@ -1,5 +1,3 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { Project } from "../../types";
 import "./ProjectSection.css";
 
@@ -9,71 +7,45 @@ interface ProjectSectionProps {
 }
 
 export default function ProjectSection({ project, onStartSimulation }: ProjectSectionProps) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const titleOpacity = useTransform(scrollYProgress, [0.1, 0.25], [0, 1]);
-  const titleY = useTransform(scrollYProgress, [0.1, 0.25], [60, 0]);
-
-  const screenshotOpacity = useTransform(scrollYProgress, [0.2, 0.35], [0, 1]);
-  const screenshotScale = useTransform(scrollYProgress, [0.2, 0.35], [0.9, 1]);
-
-  const badgesOpacity = useTransform(scrollYProgress, [0.35, 0.45], [0, 1]);
-  const badgesY = useTransform(scrollYProgress, [0.35, 0.45], [30, 0]);
-
-  const highlightsOpacity = useTransform(scrollYProgress, [0.45, 0.55], [0, 1]);
-
-  const ctaOpacity = useTransform(scrollYProgress, [0.55, 0.65], [0, 1]);
-  const ctaY = useTransform(scrollYProgress, [0.55, 0.65], [20, 0]);
-
   return (
-    <section className="project-section" ref={sectionRef}>
-      <div className="project-section__sticky">
-        <motion.div className="project-section__header" style={{ opacity: titleOpacity, y: titleY }}>
-          <h2 className="project-section__title">{project.title}</h2>
-          <p className="project-section__tagline">{project.tagline}</p>
-        </motion.div>
-
-        <motion.div
-          className="project-section__screenshot-wrapper"
-          style={{ opacity: screenshotOpacity, scale: screenshotScale }}
-        >
-          <img
-            className="project-section__screenshot"
-            src={project.screenshot}
-            alt={`${project.title} screenshot`}
-          />
-        </motion.div>
-
-        <motion.div className="project-section__badges" style={{ opacity: badgesOpacity, y: badgesY }}>
-          {project.techStack.map((tech) => (
-            <span key={tech} className="project-section__badge">
-              {tech}
-            </span>
-          ))}
-        </motion.div>
-
-        <motion.div className="project-section__highlights" style={{ opacity: highlightsOpacity }}>
+    <article className="project">
+      <div className="project__header">
+        <div className="project__info">
+          <h3 className="project__name">{project.title}</h3>
+          <p className="project__tagline">{project.tagline}</p>
+        </div>
+        <div className="project__highlights">
           {project.highlights.map((h) => (
-            <div key={h.label} className="project-section__highlight">
-              <span className="project-section__highlight-value">{h.value}</span>
-              <span className="project-section__highlight-label">{h.label}</span>
+            <div key={h.label} className="project__highlight">
+              <span className="project__highlight-value">{h.value}</span>
+              <span className="project__highlight-label">{h.label}</span>
             </div>
           ))}
-        </motion.div>
-
-        <motion.button
-          className="project-section__cta"
-          style={{ opacity: ctaOpacity, y: ctaY }}
-          onClick={() => onStartSimulation(project.id)}
-        >
-          Start Simulation
-        </motion.button>
+        </div>
       </div>
-    </section>
+
+      <p className="project__description">{project.description}</p>
+
+      <div className="project__footer">
+        <span className="project__stack">{project.techStack.join(", ")}</span>
+        <div className="project__actions">
+          <a
+            className="project__live-link"
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live App &nearr;
+          </a>
+          <button
+            className="project__demo-btn"
+            onClick={() => onStartSimulation(project.id)}
+          >
+            Interactive Demo
+            <span className="project__demo-arrow">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }
